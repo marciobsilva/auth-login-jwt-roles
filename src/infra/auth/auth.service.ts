@@ -1,11 +1,12 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common'
-import { InMemoryCustomerRepository } from 'test/repositories/in-memory-customer-repository'
 import { JwtService } from '@nestjs/jwt'
+import { Encrypter } from 'src/core/crypt/encrypter'
+import { CustomerRepository } from 'src/domain/application/repositories/customer-repository'
 
 @Injectable()
 export class AuthService {
   constructor(
-    private inMemoryCustomerRepository: InMemoryCustomerRepository,
+    private customerRepository: CustomerRepository,
     private jwtService: JwtService,
   ) {}
 
@@ -13,9 +14,15 @@ export class AuthService {
     email: string,
     password: string,
   ): Promise<{ access_token: string }> {
-    const user = await this.inMemoryCustomerRepository.findOne(email)
+    const user = await this.customerRepository.findByEmail(email)
 
-    if (user?.password !== password) {
+    if (!user) {
+      throw new UnauthorizedException()
+    }
+
+    const passwordIsValid = await Encrypter.compare(password, user.password)
+
+    if (!passwordIsValid) {
       throw new UnauthorizedException()
     }
 

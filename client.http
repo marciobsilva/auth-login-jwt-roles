@@ -5,3 +5,14 @@ Content-Type: application/json
   "email": "marcio.com",
   "password": "123456"
 }
+
+###
+
+POST http://localhost:3000/register
+Content-Type: application/json
+
+{
+  "name": "Marcio",
+  "email": "marcio.com",
+  "password": "123456"
+}
