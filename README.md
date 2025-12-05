@@ -11,7 +11,8 @@
 - [X]  Criar modulo de serviço com JWT
 - [X]  Utilizar .env no secret
 - [X]  Criptografar senha
-- [ ]  Validação por Zod
+- [X]  Validação por Zod
+- [ ]  Estilizar retorno do erro Zod
 - [ ]  Melhorar typescript
 - [ ]  Acesso por role
 - [ ]  Fazer tipagem no .env (https://docs.nestjs.com/techniques/configuration)
