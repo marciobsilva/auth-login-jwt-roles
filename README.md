@@ -20,6 +20,3 @@
 #### REGISTER
 - [X]  Criar usuário
 - [X]  Não permitir criar com email já existente
-
-#### REMINDER
-Organizar os módulos (somente o necessário)

@@ -1,16 +1,13 @@
 import { Module } from '@nestjs/common'
 import { CreateAccountController } from './controllers/create-account.controller'
 import { CreateCustomerUseCase } from 'src/domain/application/use-cases/create-customer'
-import { CustomerRepository } from 'src/domain/application/repositories/customer-repository'
-import { PrismaCustomerRepository } from '../database/prisma/repositories/prisma-customer-repository'
 import { DatabaseModule } from '../database/database.module'
+import { AuthController } from './controllers/auth-controller'
+import { AuthModule } from '../auth/auth.module'
 
 @Module({
-  imports: [DatabaseModule],
-  controllers: [CreateAccountController],
-  providers: [
-    CreateCustomerUseCase,
-    { provide: CustomerRepository, useClass: PrismaCustomerRepository },
-  ],
+  imports: [DatabaseModule, AuthModule],
+  controllers: [CreateAccountController, AuthController],
+  providers: [CreateCustomerUseCase],
 })
 export class HttpModule {}
