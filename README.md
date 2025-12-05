@@ -5,9 +5,10 @@
 - [X]  Organizar eslint para remover os pontos e virgula
 - [X]  Colocar banco de dados (persistência)
 - [X]  Validação por Zod
+- [X]  Estilizar retorno do erro Zod
+- [X]  Definir um padrão de formato de error para toda a aplicação
 - [ ]  Definir testes com o vitest
 - [ ]  Swagger 
-- [ ]  Estilizar retorno do erro Zod
 - [ ]  Fazer tipagem no .env (https://docs.nestjs.com/techniques/configuration)
 
 #### LOGIN
@@ -19,3 +20,6 @@
 #### REGISTER
 - [X]  Criar usuário
 - [X]  Não permitir criar com email já existente
+
+#### REMINDER
+Organizar os módulos (somente o necessário)
