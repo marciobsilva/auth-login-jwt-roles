@@ -12,6 +12,7 @@ POST http://localhost:3000/register
 Content-Type: application/json
 
 {
+  "name": "Márcio",
   "email": "marciomcbs@gmail.com",
   "password": "123456"
 }
