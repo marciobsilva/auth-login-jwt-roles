@@ -7,9 +7,9 @@
 - [X]  Validação por Zod
 - [X]  Estilizar retorno do erro Zod
 - [X]  Definir um padrão de formato de error para toda a aplicação
+- [X]  Fazer tipagem no .env (https://docs.nestjs.com/techniques/configuration) @nestjs/config
 - [ ]  Definir testes com o vitest
 - [ ]  Swagger 
-- [ ]  Fazer tipagem no .env (https://docs.nestjs.com/techniques/configuration)
 
 #### LOGIN
 - [X]  Criar modulo de serviço com JWT
