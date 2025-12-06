@@ -16,3 +16,8 @@ Content-Type: application/json
   "email": "marciomcbs@gmail.com",
   "password": "123456"
 }
+
+###
+
+GET http://localhost:3000/products
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI3YTM3NjllYy05NTQxLTRiYmItOTA1OS1jZTkwMGJmYmQxMjAiLCJpYXQiOjE3NjUwMjQ4ODksImV4cCI6MTc2NTAyNDk0OX0.TOlsqSWyOk-tlieMQM4GVBot5E03tMHLvOmXXOn3TbM

@@ -20,3 +20,6 @@
 #### REGISTER
 - [X]  Criar usuário
 - [X]  Não permitir criar com email já existente
+
+#### Reminder
+Modificar para ser apenas um projeto de login, sem e-commerce

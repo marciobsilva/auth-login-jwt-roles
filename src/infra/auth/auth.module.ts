@@ -3,6 +3,7 @@ import { JwtModule } from '@nestjs/jwt'
 import { AuthService } from './auth.service'
 import { DatabaseModule } from '../database/database.module'
 import { EnvService } from '../env/env-service'
+import { JwtStrategy } from './jwt.strategy'
 
 @Module({
   imports: [
@@ -16,7 +17,7 @@ import { EnvService } from '../env/env-service'
       }),
     }),
   ],
-  providers: [AuthService],
+  providers: [AuthService, JwtStrategy],
   exports: [AuthService],
 })
 export class AuthModule {}
