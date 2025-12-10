@@ -15,7 +15,8 @@
 - [X]  Criar modulo de serviço com JWT
 - [X]  Utilizar .env no secret
 - [X]  Criptografar senha
-- [ ]  Acesso por role
+- [X]  Acesso por role
+- [ ]  Organizar a role para verificação
 
 #### REGISTER
 - [X]  Criar usuário
