@@ -6,7 +6,7 @@ POST {{baseURL}}/signin
 Content-Type: application/json
 
 {
-  "email": "marciomcbs@gmail.com",
+  "email": "marciomcbs2@gmail.com",
   "password": "123456"
 }
 
@@ -17,11 +17,16 @@ Content-Type: application/json
 
 {
   "name": "Márcio",
-  "email": "marciomcbs@gmail.com",
+  "email": "marciomcbs2@gmail.com",
   "password": "123456"
 }
 
 ###
 
 GET {{baseURL}}/products
+Authorization: Bearer {{token}}
+
+###
+
+POST {{baseURL}}/products
 Authorization: Bearer {{token}}
