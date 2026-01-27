@@ -9,8 +9,10 @@ import {
 } from '@nestjs/common'
 import { CreateCustomerUseCase } from 'src/domain/application/use-cases/create-customer'
 import { z } from 'zod'
-import { ZodValidationPipe } from '../pipes/zod-validation-pipe'
 import { CustomerRepository } from 'src/domain/application/repositories/customer-repository'
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger'
+import { RegisterDto } from './register.dto'
+import { ZodValidationPipe } from '../../pipes/zod-validation-pipe'
 
 const createAccountRequest = z.object({
   name: z.string(),
@@ -20,8 +22,9 @@ const createAccountRequest = z.object({
 
 type CreateAccountRequest = z.infer<typeof createAccountRequest>
 
+@ApiTags('Register')
 @Controller('/register')
-export class CreateAccountController {
+export class RegisterController {
   constructor(
     private createCustomer: CreateCustomerUseCase,
     private customerRepository: CustomerRepository,
@@ -30,6 +33,8 @@ export class CreateAccountController {
   @Post()
   @UsePipes(new ZodValidationPipe(createAccountRequest))
   @HttpCode(HttpStatus.CREATED)
+  @ApiOperation({ summary: 'Registra um novo usuário' })
+  @ApiBody({ type: RegisterDto })
   async handle(@Body() body: CreateAccountRequest) {
     const { name, email, password } = body
 

@@ -1,4 +1,5 @@
 import { Controller, Post, UseGuards } from '@nestjs/common'
+import { ApiBearerAuth, ApiOperation } from '@nestjs/swagger'
 import { Role } from 'generated/prisma/enums'
 import { Roles } from 'src/core/decorators/roles.decorator'
 import { AuthService } from 'src/infra/auth/auth.service'
@@ -11,6 +12,8 @@ export class CreateProductsController {
   @UseGuards(JwtAuthGUard)
   @Roles([Role.SALESMAN])
   @Post('/products')
+  @ApiBearerAuth('jwt')
+  @ApiOperation({ summary: 'Simula cadastro de produto apenas por SALESMAN' })
   handle() {
     return {
       products: [],

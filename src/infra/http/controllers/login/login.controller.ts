@@ -1,7 +1,9 @@
 import { Body, Controller, Post, UsePipes } from '@nestjs/common'
 import { AuthService } from 'src/infra/auth/auth.service'
 import { z } from 'zod'
-import { ZodValidationPipe } from '../pipes/zod-validation-pipe'
+import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger'
+import { LoginDto } from './login.dto'
+import { ZodValidationPipe } from '../../pipes/zod-validation-pipe'
 
 const authRequestSchema = z.object({
   email: z.email(),
@@ -10,12 +12,15 @@ const authRequestSchema = z.object({
 
 type AuthRequestSchema = z.infer<typeof authRequestSchema>
 
+@ApiTags('Auth')
 @Controller()
-export class AuthController {
+export class LoginController {
   constructor(private authService: AuthService) {}
 
   @Post('/signin')
+  @ApiOperation({ summary: 'Realiza login do usuário' })
   @UsePipes(new ZodValidationPipe(authRequestSchema))
+  @ApiBody({ type: LoginDto })
   async handle(@Body() body: AuthRequestSchema) {
     const { email, password } = body
 
