@@ -125,6 +125,8 @@ http://localhost:3000/api
 npm run test
 ```
 
+Testes unitários de casos de uso (register)
+
 ---
 
 ## 🔒 Boas práticas de segurança

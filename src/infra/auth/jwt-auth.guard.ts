@@ -1,9 +1,9 @@
 import {
   CanActivate,
   ExecutionContext,
+  ForbiddenException,
   Injectable,
   NotFoundException,
-  UnauthorizedException,
 } from '@nestjs/common'
 import { Reflector } from '@nestjs/core'
 import { AuthGuard } from '@nestjs/passport'
@@ -53,7 +53,7 @@ export class JwtAuthGUard extends AuthGuard('jwt') implements CanActivate {
     const userAuthorized = this.matchRoles(roles, user.role)
 
     if (!userAuthorized) {
-      throw new UnauthorizedException()
+      throw new ForbiddenException()
     }
 
     return true

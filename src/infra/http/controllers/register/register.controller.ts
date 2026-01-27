@@ -1,5 +1,4 @@
 import {
-  BadRequestException,
   Body,
   Controller,
   HttpCode,
@@ -9,7 +8,6 @@ import {
 } from '@nestjs/common'
 import { CreateCustomerUseCase } from 'src/domain/application/use-cases/create-customer'
 import { z } from 'zod'
-import { CustomerRepository } from 'src/domain/application/repositories/customer-repository'
 import { ApiBody, ApiOperation, ApiTags } from '@nestjs/swagger'
 import { RegisterDto } from './register.dto'
 import { ZodValidationPipe } from '../../pipes/zod-validation-pipe'
@@ -25,10 +23,7 @@ type CreateAccountRequest = z.infer<typeof createAccountRequest>
 @ApiTags('Register')
 @Controller('/register')
 export class RegisterController {
-  constructor(
-    private createCustomer: CreateCustomerUseCase,
-    private customerRepository: CustomerRepository,
-  ) {}
+  constructor(private createCustomer: CreateCustomerUseCase) {}
 
   @Post()
   @UsePipes(new ZodValidationPipe(createAccountRequest))
@@ -37,13 +32,6 @@ export class RegisterController {
   @ApiBody({ type: RegisterDto })
   async handle(@Body() body: CreateAccountRequest) {
     const { name, email, password } = body
-
-    const accountEmailAlreadyExists =
-      await this.customerRepository.findByEmail(email)
-
-    if (accountEmailAlreadyExists) {
-      throw new BadRequestException('Email already exists')
-    }
 
     await this.createCustomer.execute({
       name,

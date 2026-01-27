@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common'
+import { BadRequestException, Injectable } from '@nestjs/common'
 import {
   Customer,
   CustomerProps,
@@ -12,6 +12,13 @@ export class CreateCustomerUseCase {
 
   async execute({ name, email, password }: CustomerProps) {
     const hash = await Encrypter.hash(password)
+
+    const accountEmailAlreadyExists =
+      await this.customerRepository.findByEmail(email)
+
+    if (accountEmailAlreadyExists) {
+      throw new BadRequestException('Email already exists')
+    }
 
     const customer = Customer.create({ name, email, password: hash })
 
