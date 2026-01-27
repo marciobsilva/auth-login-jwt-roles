@@ -125,7 +125,8 @@ http://localhost:3000/api
 npm run test
 ```
 
-Testes unitários de casos de uso (register)
+Testes unitários de casos de uso (registro e login).  
+E2E planejado para futura migração para Vitest.
 
 ---
 
